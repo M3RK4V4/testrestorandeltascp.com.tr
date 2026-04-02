@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Müşteri Menüsü</title>
+    <link rel="stylesheet" href="/static/menu.css">
+</head>
+<body>
+    <div id="menu-display"></div>
+
+    <script>
+        async function fetchMenu() {
+            const res = await fetch('/api/menu');
+            const data = await res.json();
+            const root = document.getElementById('menu-display');
+            
+            for (const [cat, items] of Object.entries(data)) {
+                let section = `<section><h2>${cat}</h2><div class="items">`;
+                items.forEach(item => {
+                    section += `
+                        <div class="menu-card">
+                            <img src="${item.img}">
+                            <div class="details">
+                                <h3>${item.name}</h3>
+                                <b>${item.price} TL</b>
+                            </div>
+                        </div>`;
+                });
+                section += `</div></section>`;
+                root.innerHTML += section;
+            }
+        }
+        fetchMenu();
+    </script>
+</body>
+</html>
